@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1D9E75;
+  --color-primary-light: #23C48E;
+  --color-primary-dark: #157a5a;
+  --color-sidebar: #0A0E1A;
+  --color-sidebar-hover: #141929;
+  --color-surface: #F7F8FB;
+  --color-card: #FFFFFF;
+  --color-border: #E8EAF0;
+  --color-muted: #8B90A0;
+  --color-text: #0F1117;
+  --color-text-secondary: #5A5F72;
+  --font-sans: var(--font-dm-sans, "DM Sans"), ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 20px;
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background: var(--color-surface);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #D1D5E0; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #A0A6BA; }
+
+/* Swipe card */
+.swipe-card {
+  user-select: none;
+  -webkit-user-drag: none;
+  touch-action: none;
+}
+
+/* Input base */
+.input-base {
+  width: 100%;
+  padding: 10px 14px;
+  background: white;
+  border: 1.5px solid var(--color-border);
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: var(--color-text);
+  outline: none;
+  transition: border-color 0.15s;
+}
+.input-base:focus {
+  border-color: var(--color-primary);
+}
+.input-base::placeholder {
+  color: var(--color-muted);
+}
+
+/* Textarea */
+textarea.input-base {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Button base */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+.btn-primary:hover { background: var(--color-primary-light); }
+.btn-primary:active { transform: scale(0.98); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  background: white;
+  color: var(--color-text);
+  border: 1.5px solid var(--color-border);
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-secondary:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.btn-secondary:active { transform: scale(0.98); }
+
+/* Label */
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Skill tag */
+.skill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: #EAF7F2;
+  color: var(--color-primary);
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Like/Nope badge */
+.swipe-badge {
+  position: absolute;
+  top: 40px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  border: 3px solid;
+  transform: rotate(-15deg);
+  pointer-events: none;
+}
+.swipe-badge-like {
+  right: 32px;
+  color: #1D9E75;
+  border-color: #1D9E75;
+  background: rgba(29, 158, 117, 0.08);
+}
+.swipe-badge-nope {
+  left: 32px;
+  color: #EF4444;
+  border-color: #EF4444;
+  background: rgba(239, 68, 68, 0.08);
+  transform: rotate(15deg);
+}

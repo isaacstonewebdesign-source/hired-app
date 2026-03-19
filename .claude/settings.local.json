@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3:*)",
+      "Bash(npm --version)",
+      "Bash(npx:*)",
+      "Bash(npm install:*)",
+      "Bash(1 cat:*)",
+      "Bash(node:*)",
+      "Bash(pip3 install:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}
